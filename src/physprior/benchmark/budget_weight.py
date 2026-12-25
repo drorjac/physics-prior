@@ -193,7 +193,9 @@ def verdicts() -> dict:
         t = load_table(track, "budget_weight")
         med = t.groupby(["n_train", "arm"]).nrmse_out.median().unstack()
         for nb, r in med.iterrows():
-            p2_cells.append(bool(r["pinn_budget_w"] <= r["pinn"]))
+            # Where both chose the same weight the two arms are the same runs, so
+            # they tie; the tolerance keeps a tie one whatever the CSV rounding.
+            p2_cells.append(bool(r["pinn_budget_w"] <= r["pinn"] * (1 + 1e-9)))
             rows.append(
                 {
                     "track": track,

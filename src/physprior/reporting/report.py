@@ -466,11 +466,22 @@ def check() -> list[Path]:
     Empty means the README, docs/RESULTS.md and headline.json are exactly
     what `physprior report` would write now: nobody edited a generated table
     by hand, and nobody changed `results/` without re-running the report.
+    The numbers of headline.json may differ by 1e-9 relative: it holds full
+    floats, whose last digits depend on the pandas version that read them.
     """
+    from physprior.reporting.verify import _walk
+
     stale = []
     for path, text in render(headline()).items():
-        if not path.is_file() or path.read_text() != text:
-            stale.append(path)
+        if path.is_file():
+            committed = path.read_text()
+            if committed == text:
+                continue
+            if path.suffix == ".json":
+                a, b = json.loads(committed), json.loads(text)
+                if _walk(a, b, rtol=1e-9, atol=0.0) is None:
+                    continue
+        stale.append(path)
     return stale
 
 
