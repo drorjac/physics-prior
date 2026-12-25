@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 import numpy as np
 import pytest
 
@@ -64,7 +66,7 @@ def test_history_recovers_the_annealed_weight():
         [PhysParam("GM", 2.0)],
         epochs=801,
         seed=3,
-        options=FROZEN_PINN,
+        options=replace(FROZEN_PINN, balance=True),
         record_every=100,
     )
     h = B.history_frame(f)

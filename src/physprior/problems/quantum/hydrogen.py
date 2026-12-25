@@ -24,6 +24,8 @@ EXTRAPOLATION    train on n <= 10, predict n = 11..40. This is the test the
 
 from __future__ import annotations
 
+from typing import Any
+
 import numpy as np
 
 from physprior.benchmark.protocol import (
@@ -117,7 +119,7 @@ def sr_law_check(fit, n_range=(2.0, 40.0)) -> dict:
     """
     import sympy
 
-    out = {
+    out: dict[str, Any] = {
         "expression": fit.expression,
         "limit": None,
         "coeff": None,

@@ -6,7 +6,23 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- **`PHYSPRIOR_DEVICE` now also moves the `dynamics` stepper training and the
+  CML networks.** Before, only the inverse PINN of the neglected-terms study
+  read it, while `docs/TOOLING.md` showed it with `physprior run quantum`,
+  which ignores it. The page now lists what reads it. Without the variable
+  these two studies run on the CPU as before.
+
 ### Fixed
+
+- **Learned dynamics, seed of the initial weights.** The seed was set before
+  the training but after the network was built, so the initial weights
+  depended on what had run earlier in the process and a run could not be
+  repeated exactly. The seed now comes first, a test checks it, and the study
+  was rerun. All nine verdicts and all tuned learning rates are unchanged;
+  individual numbers moved, for example the pendulum's median valid horizon
+  for the residual stepper from 482 to 528 steps.
 
 A code review found defects that changed committed results. The affected
 studies were rerun; the docs and `tests/test_claims.py` now state the new

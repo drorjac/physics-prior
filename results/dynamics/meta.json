@@ -62,7 +62,7 @@
     "workers": 3
   },
   "quick": false,
-  "seconds": 689.3657081127167,
+  "seconds": 582.087219953537,
   "thresholds": {
     "blowup_z": 50.0,
     "lorenz": 0.4,

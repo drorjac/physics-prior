@@ -78,3 +78,29 @@ def test_tutorial_builds_and_parses():
 def test_quick_mode_runs(tmp_settings):
     out = study.run(quick=True)
     assert out["meta"]["quick"] is True
+
+
+def test_seed_fixes_the_initial_weights(tmp_settings):
+    """The same task gives the same numbers whatever ran before it in the
+    process: the seed is set before the network is built, not only before
+    its training."""
+    import torch
+
+    o = study.StudyOptions(
+        steps=2, batch=4, horizon=2, n_traj=2, n_test=2, n_val=2, horizon_cap=20
+    )
+    task = study.Task(
+        kind="ode",
+        exp="main",
+        system="pendulum",
+        arm="direct",
+        seed=11,
+        lr=1e-3,
+        n_traj=2,
+        opts=o,
+    )
+    losses = []
+    for noise in (1, 2):
+        torch.manual_seed(noise)
+        losses.append(study.run_task(task)["rows"][0]["final_loss"])
+    assert losses[0] == losses[1]

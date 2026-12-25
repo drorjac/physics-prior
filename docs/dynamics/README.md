@@ -20,29 +20,29 @@ A model sees pairs of states one observation interval apart, u(t) and u(t + dt),
 
 The numbers behind each verdict, medians over the reporting seeds:
 
-- **E1**: kepler.black_box_late.direct = 0.115; kepler.black_box_late.node = 0.603; kepler.black_box_late.residual = 0.112; kepler.leapfrog_growth = 1.02; kepler.leapfrog_late = 0.00135; pendulum.black_box_late.direct = 0.307; pendulum.black_box_late.node = 0.0772; pendulum.black_box_late.residual = 0.0878; pendulum.leapfrog_growth = 0.994; pendulum.leapfrog_late = 0.000148
-- **E2**: kepler.hnn_rk4_growth = 1.12; kepler.hnn_rk4_late = 0.00209; kepler.leapfrog_growth = 1.02; pendulum.hnn_rk4_growth = 0.995; pendulum.hnn_rk4_late = 0.000376; pendulum.leapfrog_growth = 0.994
-  - pendulum: H growth RK4-HNN 0.995, leapfrog 0.994; late error RK4-HNN 0.000376, leapfrog 0.000148
-  - kepler: E growth RK4-HNN 1.12, leapfrog 1.02; late error RK4-HNN 0.00209, leapfrog 0.00135
-- **E3**: duffing.direct = 17; duffing.direct_ood = 0; duffing.residual = 103; duffing.residual_ood = 0.5; kepler.direct = 24; kepler.direct_ood = 6; kepler.residual = 31.5; kepler.residual_ood = 7.5; lorenz.direct = 109; lorenz.residual = 282; pendulum.direct = 68.5; pendulum.direct_ood = 5; pendulum.residual = 482; pendulum.residual_ood = 22.5
-- **E4**: duffing.node = 73.5; duffing.residual = 103; kepler.node = 27.5; kepler.residual = 31.5; lorenz.node = 286; lorenz.residual = 282; pendulum.node = 452; pendulum.residual = 482
-- **E5**: burgers.black_box.conv = 0.212; burgers.black_box.dense = 0.681; burgers.closure = 0.0818; burgers.closure_best = yes; duffing.black_box.direct = 0.373; duffing.black_box.node = 1.41; duffing.black_box.residual = 1.12; duffing.closure = 0.0381; duffing.closure_best = yes; lorenz.black_box.direct = 109; lorenz.black_box.node = 286; lorenz.black_box.residual = 282; lorenz.closure = 220; lorenz.closure_best = no; pendulum.black_box.direct = 2.67; pendulum.black_box.node = 1.49; pendulum.black_box.residual = 1.63; pendulum.closure = 1.86; pendulum.closure_best = no
-  - pendulum: in-distribution valid steps closure 1e+03, best black box residual 482
-  - duffing: in-distribution valid steps closure 1e+03, best black box residual 103
-  - lorenz: in-distribution valid steps closure 220, best black box node 286
+- **E1**: kepler.black_box_late.direct = 0.117; kepler.black_box_late.node = 0.603; kepler.black_box_late.residual = 0.197; kepler.leapfrog_growth = 1.04; kepler.leapfrog_late = 0.00105; pendulum.black_box_late.direct = 0.307; pendulum.black_box_late.node = 0.0707; pendulum.black_box_late.residual = 0.0287; pendulum.leapfrog_growth = 0.977; pendulum.leapfrog_late = 0.0002
+- **E2**: kepler.hnn_rk4_growth = 1.03; kepler.hnn_rk4_late = 0.00196; kepler.leapfrog_growth = 1.04; pendulum.hnn_rk4_growth = 0.988; pendulum.hnn_rk4_late = 0.000489; pendulum.leapfrog_growth = 0.977
+  - pendulum: H growth RK4-HNN 0.988, leapfrog 0.977; late error RK4-HNN 0.000489, leapfrog 0.0002
+  - kepler: E growth RK4-HNN 1.03, leapfrog 1.04; late error RK4-HNN 0.00196, leapfrog 0.00105
+- **E3**: duffing.direct = 40.5; duffing.direct_ood = 0; duffing.residual = 125; duffing.residual_ood = 0.5; kepler.direct = 22.5; kepler.direct_ood = 2; kepler.residual = 28; kepler.residual_ood = 5.5; lorenz.direct = 118; lorenz.residual = 270; pendulum.direct = 66.5; pendulum.direct_ood = 5; pendulum.residual = 528; pendulum.residual_ood = 23.5
+- **E4**: duffing.node = 100; duffing.residual = 125; kepler.node = 28; kepler.residual = 28; lorenz.node = 283; lorenz.residual = 270; pendulum.node = 389; pendulum.residual = 528
+- **E5**: burgers.black_box.conv = 0.103; burgers.black_box.dense = 0.642; burgers.closure = 0.0836; burgers.closure_best = yes; duffing.black_box.direct = 0.29; duffing.black_box.node = 1.04; duffing.black_box.residual = 0.642; duffing.closure = 0.0377; duffing.closure_best = yes; lorenz.black_box.direct = 118; lorenz.black_box.node = 283; lorenz.black_box.residual = 270; lorenz.closure = 196; lorenz.closure_best = no; pendulum.black_box.direct = 2.67; pendulum.black_box.node = 1.46; pendulum.black_box.residual = 1.72; pendulum.closure = 1.86; pendulum.closure_best = no
+  - pendulum: in-distribution valid steps closure 1e+03, best black box residual 528
+  - duffing: in-distribution valid steps closure 1e+03, best black box residual 125
+  - lorenz: in-distribution valid steps closure 196, best black box node 283
   - burgers: in-distribution valid steps closure 100, best black box conv 100
-- **E6**: burgers/conv.onestep_loss = 100; burgers/conv.rollout_loss = 100; burgers/dense.onestep_loss = 1; burgers/dense.rollout_loss = 1; lorenz/direct.onestep_loss = 109; lorenz/direct.rollout_loss = 118; lorenz/node.onestep_loss = 286; lorenz/node.rollout_loss = 287; lorenz/residual.onestep_loss = 282; lorenz/residual.rollout_loss = 320; pendulum/direct.onestep_loss = 68.5; pendulum/direct.rollout_loss = 56; pendulum/node.onestep_loss = 452; pendulum/node.rollout_loss = 449; pendulum/residual.onestep_loss = 482; pendulum/residual.rollout_loss = 512
-  - longer with unrolled loss: lorenz/direct, lorenz/node, lorenz/residual, pendulum/residual
-  - not longer: burgers/conv, burgers/dense, pendulum/direct, pendulum/node
-- **E7**: advection.conv = 2.65; advection.conv_ood = 1.79; advection.dense = 2.05; advection.dense_ood = 2.86; burgers.conv = 0.0563; burgers.conv_ood = 0.458; burgers.dense = 0.858; burgers.dense_ood = 0.707; burgers_conv_over_dense_by_n_traj.2 = 0.0879; burgers_conv_over_dense_by_n_traj.8 = 0.0413; burgers_conv_over_dense_by_n_traj.32 = 0.0656; heat.conv = 9.83; heat.conv_ood = 9.82; heat.dense = 0.0636; heat.dense_ood = 0.392
-  - heat (test): err at end conv 9.83, dense 0.0636; fraction of conv rollouts ending with error > 1: 1
-  - heat (ood): err at end conv 9.82, dense 0.392; fraction of conv rollouts ending with error > 1: 1
-  - advection (test): err at end conv 2.65, dense 2.05; fraction of conv rollouts ending with error > 1: 1
-  - advection (ood): err at end conv 1.79, dense 2.86; fraction of conv rollouts ending with error > 1: 1
-  - burgers (test): err at end conv 0.0563, dense 0.858; fraction of conv rollouts ending with error > 1: 0
-  - burgers (ood): err at end conv 0.458, dense 0.707; fraction of conv rollouts ending with error > 1: 0.375
-- **E8**: max_vpt_lyap = 2.81; spearman = -0.904; vpt_lyap_by_arm.closure = 1.99; vpt_lyap_by_arm.direct = 0.987; vpt_lyap_by_arm.node = 2.59; vpt_lyap_by_arm.residual = 2.56
-- **E9**: 2.closure = 148; 2.hnn_leapfrog = 1e+03; 2.leapfrog_over_residual = 8.85; 2.residual = 113; 8.closure = 820; 8.hnn_leapfrog = 1e+03; 8.leapfrog_over_residual = 3.01; 8.residual = 332; 32.closure = 1e+03; 32.hnn_leapfrog = 1e+03; 32.leapfrog_over_residual = 2.07; 32.residual = 482
+- **E6**: burgers/conv.onestep_loss = 100; burgers/conv.rollout_loss = 100; burgers/dense.onestep_loss = 1; burgers/dense.rollout_loss = 1; lorenz/direct.onestep_loss = 118; lorenz/direct.rollout_loss = 129; lorenz/node.onestep_loss = 283; lorenz/node.rollout_loss = 272; lorenz/residual.onestep_loss = 270; lorenz/residual.rollout_loss = 284; pendulum/direct.onestep_loss = 66.5; pendulum/direct.rollout_loss = 57.5; pendulum/node.onestep_loss = 389; pendulum/node.rollout_loss = 500; pendulum/residual.onestep_loss = 528; pendulum/residual.rollout_loss = 434
+  - longer with unrolled loss: lorenz/direct, lorenz/residual, pendulum/node
+  - not longer: burgers/conv, burgers/dense, lorenz/node, pendulum/direct, pendulum/residual
+- **E7**: advection.conv = 3.51; advection.conv_ood = 2.3; advection.dense = 2.13; advection.dense_ood = 2.63; burgers.conv = 0.0492; burgers.conv_ood = 0.406; burgers.dense = 0.821; burgers.dense_ood = 0.674; burgers_conv_over_dense_by_n_traj.2 = 0.0787; burgers_conv_over_dense_by_n_traj.8 = 0.103; burgers_conv_over_dense_by_n_traj.32 = 0.0599; heat.conv = 10.2; heat.conv_ood = 9.94; heat.dense = 0.0628; heat.dense_ood = 0.397
+  - heat (test): err at end conv 10.2, dense 0.0628; fraction of conv rollouts ending with error > 1: 1
+  - heat (ood): err at end conv 9.94, dense 0.397; fraction of conv rollouts ending with error > 1: 1
+  - advection (test): err at end conv 3.51, dense 2.13; fraction of conv rollouts ending with error > 1: 1
+  - advection (ood): err at end conv 2.3, dense 2.63; fraction of conv rollouts ending with error > 1: 1
+  - burgers (test): err at end conv 0.0492, dense 0.821; fraction of conv rollouts ending with error > 1: 0
+  - burgers (ood): err at end conv 0.406, dense 0.674; fraction of conv rollouts ending with error > 1: 0.312
+- **E8**: max_vpt_lyap = 2.83; spearman = -0.797; vpt_lyap_by_arm.closure = 1.77; vpt_lyap_by_arm.direct = 1.06; vpt_lyap_by_arm.node = 2.56; vpt_lyap_by_arm.residual = 2.45
+- **E9**: 2.closure = 156; 2.hnn_leapfrog = 1e+03; 2.leapfrog_over_residual = 8.26; 2.residual = 121; 8.closure = 820; 8.hnn_leapfrog = 1e+03; 8.leapfrog_over_residual = 3.01; 8.residual = 332; 32.closure = 1e+03; 32.hnn_leapfrog = 1e+03; 32.leapfrog_over_residual = 1.9; 32.residual = 528
 
 Indented lines are measurements the pre-registered criterion does not look at; they were added to the evaluation after the criteria were fixed and do not change a verdict.
 
@@ -114,15 +114,15 @@ Edge check: the tuning runs repeated at one larger rate than the grid (tuning se
 
 | arm | chosen lr | choice with lr 0.1 | val valid steps @ 0.003 | val valid steps @ 0.01 | val valid steps @ 0.03 | val valid steps @ 0.1 |
 |---|---|---|---|---|---|---|
-| closure | 0.01 | 0.01 | 439 | 854 | 711 | 693 |
-| direct | 0.03 | 0.03 | 19.8 | 26.7 | 119 | 23.2 |
-| hnn | 0.03 | 0.03 | 158 | 738 | 934 | 606 |
-| hnn_leapfrog | 0.03 | 0.03 | 1e+03 | 1e+03 | 1e+03 | 559 |
-| node | 0.03 | 0.03 | 122 | 360 | 587 | 137 |
+| closure | 0.01 | 0.01 | 406 | 854 | 708 | 528 |
+| direct | 0.03 | 0.03 | 18.3 | 25.7 | 119 | 16.5 |
+| hnn | 0.03 | 0.03 | 141 | 884 | 1e+03 | 689 |
+| hnn_leapfrog | 0.03 | 0.03 | 1e+03 | 1e+03 | 1e+03 | 217 |
+| node | 0.03 | 0.03 | 136 | 360 | 587 | 144 |
 | pde_closure | 0.03 | 0.03 | 84.7 | 100 | 100 | 100 |
-| pde_conv | 0.03 | 0.03 | 55.3 | 97.7 | 100 | 69.3 |
+| pde_conv | 0.03 | 0.03 | 62.3 | 97.3 | 100 | 81 |
 | pde_dense | 0.003 | 0.003 | 1 | 1 | 1 | 1 |
-| residual | 0.03 | 0.03 | 122 | 387 | 568 | 282 |
+| residual | 0.03 | 0.03 | 132 | 387 | 623 | 192 |
 
 ## Rollout error
 
@@ -132,30 +132,30 @@ In distribution:
 
 | system | arm | one-step err | err @ train horizon | err @ end | valid horizon / train length | blow-up frac | frac err > 1 @ end | train s | params |
 |---|---|---|---|---|---|---|---|---|---|
-| pendulum | direct  u' = NN(u) | 0.00205 | 0.389 | 1.15 | 0.343 | 0 | 0.562 | 2.18 | 4482 |
-| pendulum | residual  u + dt NN(u) | 0.000329 | 0.022 | 0.461 | 2.41 | 0 | 0.125 | 2.08 | 4482 |
-| pendulum | neural ODE (RK4) | 0.000297 | 0.0265 | 0.462 | 2.26 | 0 | 0.0625 | 4.49 | 4482 |
-| pendulum | HNN (RK4) | 0.000165 | 0.0117 | 0.0593 | 5 | 0 | 0 | 7.29 | 4417 |
-| pendulum | HNN (leapfrog) | 6.69e-05 | 0.00473 | 0.0252 | 5 | 0 | 0 | 4.75 | 8706 |
-| pendulum | known physics + closure | 0.000131 | 0.00373 | 0.077 | 5 | 0 | 0 | 4.46 | 4482 |
+| pendulum | direct  u' = NN(u) | 0.00216 | 0.455 | 1.27 | 0.333 | 0 | 0.688 | 1.35 | 4482 |
+| pendulum | residual  u + dt NN(u) | 0.000358 | 0.0241 | 0.308 | 2.64 | 0 | 0.188 | 1.31 | 4482 |
+| pendulum | neural ODE (RK4) | 0.000354 | 0.0354 | 0.477 | 1.95 | 0 | 0.125 | 3.18 | 4482 |
+| pendulum | HNN (RK4) | 0.000191 | 0.0132 | 0.0633 | 5 | 0 | 0 | 5.92 | 4417 |
+| pendulum | HNN (leapfrog) | 8.85e-05 | 0.00331 | 0.0145 | 5 | 0 | 0 | 3.96 | 8706 |
+| pendulum | known physics + closure | 0.000131 | 0.00373 | 0.077 | 5 | 0 | 0 | 3.27 | 4482 |
 | pendulum | true field, RK4 at dt | 5.64e-08 | 5.78e-06 | 2.26e-05 | 5 | 0 | 0 | 0 | 0 |
 | pendulum | known physics only | 0.0202 | 1.76 | 0.826 | 0.065 | 0 | 0.375 | 0 | 0 |
-| duffing | direct  u' = NN(u) | 0.00522 | 0.0785 | 0.29 | 0.085 | 0 | 0 | 1.45 | 4740 |
-| duffing | residual  u + dt NN(u) | 0.0013 | 0.15 | 0.672 | 0.515 | 0 | 0.0625 | 1.45 | 4740 |
-| duffing | neural ODE (RK4) | 0.00135 | 0.279 | 1.36 | 0.367 | 0 | 0.625 | 3.26 | 4740 |
-| duffing | known physics + closure | 0.00107 | 0.00614 | 0.00382 | 5 | 0 | 0 | 4.23 | 4740 |
+| duffing | direct  u' = NN(u) | 0.00491 | 0.0838 | 0.0798 | 0.203 | 0 | 0 | 1.43 | 4740 |
+| duffing | residual  u + dt NN(u) | 0.00142 | 0.0867 | 1.09 | 0.625 | 0 | 0.75 | 1.34 | 4740 |
+| duffing | neural ODE (RK4) | 0.00137 | 0.125 | 1.26 | 0.5 | 0 | 0.562 | 2.98 | 4740 |
+| duffing | known physics + closure | 0.00116 | 0.00851 | 0.00996 | 5 | 0 | 0 | 3.76 | 4740 |
 | duffing | true field, RK4 at dt | 6.84e-07 | 5.57e-05 | 0.000218 | 5 | 0 | 0 | 0 | 0 |
 | duffing | known physics only | 0.0337 | 2.31 | 1.06 | 0.02 | 0 | 0.5 | 0 | 0 |
-| kepler | direct  u' = NN(u) | 0.00687 | 1.47 | 1.41 | 0.096 | 0 | 0.688 | 1.47 | 4740 |
-| kepler | residual  u + dt NN(u) | 0.00165 | 1.26 | 1.81 | 0.126 | 0.0625 | 0.812 | 1.49 | 4740 |
-| kepler | neural ODE (RK4) | 0.00163 | 1.26 | 1.85 | 0.11 | 0.0625 | 0.812 | 5.2 | 4740 |
-| kepler | HNN (RK4) | 0.000462 | 0.0894 | 0.593 | 0.926 | 0 | 0.188 | 7.14 | 4545 |
-| kepler | HNN (leapfrog) | 0.000234 | 0.0388 | 0.279 | 2.12 | 0 | 0.188 | 8.47 | 8834 |
+| kepler | direct  u' = NN(u) | 0.00729 | 1.64 | 1.41 | 0.09 | 0 | 0.688 | 1.46 | 4740 |
+| kepler | residual  u + dt NN(u) | 0.00162 | 1.21 | 1.83 | 0.112 | 0 | 0.812 | 1.3 | 4740 |
+| kepler | neural ODE (RK4) | 0.00158 | 1.11 | 1.85 | 0.112 | 0.188 | 0.875 | 2.93 | 4740 |
+| kepler | HNN (RK4) | 0.000421 | 0.0982 | 0.591 | 0.908 | 0 | 0.188 | 6.12 | 4545 |
+| kepler | HNN (leapfrog) | 0.000233 | 0.0418 | 0.398 | 1.71 | 0 | 0.125 | 4.17 | 8834 |
 | kepler | true field, RK4 at dt | 1.05e-08 | 1.24e-05 | 0.000371 | 8 | 0 | 0 | 0 | 0 |
-| lorenz | direct  u' = NN(u) | 0.00298 | 1.32 | 1.27 | 0.218 | 0 | 0.688 | 1.54 | 4611 |
-| lorenz | residual  u + dt NN(u) | 0.000637 | 0.989 | 1.48 | 0.565 | 0 | 0.625 | 1.5 | 4611 |
-| lorenz | neural ODE (RK4) | 0.00058 | 0.866 | 1.15 | 0.573 | 0 | 0.625 | 5.31 | 4611 |
-| lorenz | known physics + closure | 0.00118 | 0.734 | 1.35 | 0.44 | 0 | 0.688 | 6.03 | 4611 |
+| lorenz | direct  u' = NN(u) | 0.00263 | 1.36 | 1.42 | 0.235 | 0 | 0.625 | 1.35 | 4611 |
+| lorenz | residual  u + dt NN(u) | 0.000745 | 0.675 | 1.4 | 0.54 | 0 | 0.75 | 1.38 | 4611 |
+| lorenz | neural ODE (RK4) | 0.00065 | 0.728 | 1.17 | 0.566 | 0 | 0.625 | 3.43 | 4611 |
+| lorenz | known physics + closure | 0.00115 | 0.942 | 1.4 | 0.391 | 0 | 0.688 | 4.88 | 4611 |
 | lorenz | true field, RK4 at dt | 4.53e-07 | 8.19e-05 | 1.09 | 2.52 | 0 | 0.5 | 0 | 0 |
 | lorenz | known physics only | 0.181 | inf | inf | 0.01 | 1 | 1 | 0 | 0 |
 
@@ -165,25 +165,25 @@ Out of distribution:
 
 | system | arm | one-step err | err @ train horizon | err @ end | valid horizon / train length | blow-up frac | frac err > 1 @ end | train s | params |
 |---|---|---|---|---|---|---|---|---|---|
-| pendulum | direct  u' = NN(u) | 0.0328 | 2.67 | 1.4 | 0.025 | 0 | 0.625 | 2.18 | 4482 |
-| pendulum | residual  u + dt NN(u) | 0.0087 | 1.63 | 1.71 | 0.113 | 0 | 0.812 | 2.08 | 4482 |
-| pendulum | neural ODE (RK4) | 0.00737 | 1.49 | 1.99 | 0.115 | 0 | 0.875 | 4.49 | 4482 |
-| pendulum | HNN (RK4) | 0.00485 | 0.355 | 1.3 | 0.19 | 0 | 0.562 | 7.29 | 4417 |
-| pendulum | HNN (leapfrog) | 0.00273 | 0.134 | 0.607 | 0.8 | 0 | 0.312 | 4.75 | 8706 |
-| pendulum | known physics + closure | 0.0101 | 1.86 | 1.93 | 0.113 | 0 | 0.75 | 4.46 | 4482 |
+| pendulum | direct  u' = NN(u) | 0.031 | 2.67 | 1.93 | 0.025 | 0 | 0.75 | 1.35 | 4482 |
+| pendulum | residual  u + dt NN(u) | 0.00803 | 1.72 | 1.79 | 0.117 | 0 | 0.812 | 1.31 | 4482 |
+| pendulum | neural ODE (RK4) | 0.00781 | 1.46 | 2.02 | 0.12 | 0 | 0.75 | 3.18 | 4482 |
+| pendulum | HNN (RK4) | 0.00476 | 0.355 | 1.3 | 0.172 | 0 | 0.625 | 5.92 | 4417 |
+| pendulum | HNN (leapfrog) | 0.00255 | 0.522 | 1.43 | 0.177 | 0 | 0.688 | 3.96 | 8706 |
+| pendulum | known physics + closure | 0.0101 | 1.86 | 1.93 | 0.113 | 0 | 0.75 | 3.27 | 4482 |
 | pendulum | true field, RK4 at dt | 9.27e-08 | 4.9e-06 | 0.000369 | 5 | 0 | 0 | 0 | 0 |
 | pendulum | known physics only | 0.0911 | 1.38 | 2.1 | 0.035 | 0 | 0.75 | 0 | 0 |
-| duffing | direct  u' = NN(u) | 0.0461 | 0.373 | 0.442 | 0 | 0 | 0.0625 | 1.45 | 4740 |
-| duffing | residual  u + dt NN(u) | 0.0192 | 1.12 | 1.53 | 0.0025 | 0 | 0.75 | 1.45 | 4740 |
-| duffing | neural ODE (RK4) | 0.019 | 1.41 | 1.14 | 0.0025 | 0 | 0.75 | 3.26 | 4740 |
-| duffing | known physics + closure | 0.0181 | 0.0381 | 0.00659 | 0.0025 | 0 | 0 | 4.23 | 4740 |
+| duffing | direct  u' = NN(u) | 0.0431 | 0.29 | 0.291 | 0 | 0 | 0.0625 | 1.43 | 4740 |
+| duffing | residual  u + dt NN(u) | 0.0172 | 0.642 | 1.23 | 0.0025 | 0 | 0.562 | 1.34 | 4740 |
+| duffing | neural ODE (RK4) | 0.0177 | 1.04 | 1.02 | 0.0025 | 0 | 0.562 | 2.98 | 4740 |
+| duffing | known physics + closure | 0.0183 | 0.0377 | 0.00721 | 0.0025 | 0 | 0 | 3.76 | 4740 |
 | duffing | true field, RK4 at dt | 2.56e-06 | 5.21e-05 | 0.000212 | 5 | 0 | 0 | 0 | 0 |
 | duffing | known physics only | 0.0541 | 2.56 | 1.43 | 0 | 0 | 0.688 | 0 | 0 |
-| kepler | direct  u' = NN(u) | 0.0276 | 1.51 | 1.55 | 0.024 | 0 | 0.625 | 1.47 | 4740 |
-| kepler | residual  u + dt NN(u) | 0.0069 | 2.17 | 24.3 | 0.03 | 0.188 | 0.938 | 1.49 | 4740 |
-| kepler | neural ODE (RK4) | 0.00641 | 1.97 | inf | 0.02 | 0.5 | 1 | 5.2 | 4740 |
-| kepler | HNN (RK4) | 0.00286 | 0.685 | 1.58 | 0.166 | 0 | 0.75 | 7.14 | 4545 |
-| kepler | HNN (leapfrog) | 0.00166 | 0.285 | 1.22 | 0.366 | 0 | 0.562 | 8.47 | 8834 |
+| kepler | direct  u' = NN(u) | 0.0278 | 1.76 | 1.49 | 0.008 | 0 | 0.688 | 1.46 | 4740 |
+| kepler | residual  u + dt NN(u) | 0.00618 | 1.7 | 23.8 | 0.022 | 0.312 | 1 | 1.3 | 4740 |
+| kepler | neural ODE (RK4) | 0.00641 | 1.74 | inf | 0.02 | 0.562 | 1 | 2.93 | 4740 |
+| kepler | HNN (RK4) | 0.00294 | 0.916 | 1.49 | 0.124 | 0 | 0.688 | 6.12 | 4545 |
+| kepler | HNN (leapfrog) | 0.00158 | 0.371 | 1.26 | 0.29 | 0 | 0.812 | 4.17 | 8834 |
 | kepler | true field, RK4 at dt | 4.54e-07 | 0.000674 | 0.0232 | 8 | 0 | 0 | 0 | 0 |
 
 ## Conserved quantities
@@ -194,19 +194,19 @@ Out of distribution:
 
 | system | arm | H_late | H_growth | E_late | E_growth | L_late | L_growth |
 |---|---|---|---|---|---|---|---|
-| pendulum | direct  u' = NN(u) | 0.307 | 1.99 | – | – | – | – |
-| pendulum | residual  u + dt NN(u) | 0.0878 | 17.3 | – | – | – | – |
-| pendulum | neural ODE (RK4) | 0.0772 | 16.6 | – | – | – | – |
-| pendulum | HNN (RK4) | 0.000376 | 0.995 | – | – | – | – |
-| pendulum | HNN (leapfrog) | 0.000148 | 0.994 | – | – | – | – |
+| pendulum | direct  u' = NN(u) | 0.307 | 2.29 | – | – | – | – |
+| pendulum | residual  u + dt NN(u) | 0.0287 | 10.9 | – | – | – | – |
+| pendulum | neural ODE (RK4) | 0.0707 | 17.3 | – | – | – | – |
+| pendulum | HNN (RK4) | 0.000489 | 0.988 | – | – | – | – |
+| pendulum | HNN (leapfrog) | 0.0002 | 0.977 | – | – | – | – |
 | pendulum | known physics + closure | 0.0102 | 8.35 | – | – | – | – |
 | pendulum | true field, RK4 at dt | 7.86e-06 | 18.4 | – | – | – | – |
 | pendulum | known physics only | 0.0504 | 1.04 | – | – | – | – |
-| kepler | direct  u' = NN(u) | – | – | 0.115 | 1.45 | 0.0814 | 1.32 |
-| kepler | residual  u + dt NN(u) | – | – | 0.112 | 6.06 | 0.0534 | 7.96 |
+| kepler | direct  u' = NN(u) | – | – | 0.117 | 1.16 | 0.0732 | 1.13 |
+| kepler | residual  u + dt NN(u) | – | – | 0.197 | 11.3 | 0.105 | 13.9 |
 | kepler | neural ODE (RK4) | – | – | 0.603 | 30 | 0.396 | 35.8 |
-| kepler | HNN (RK4) | – | – | 0.00209 | 1.12 | 0.0227 | 18.8 |
-| kepler | HNN (leapfrog) | – | – | 0.00135 | 1.02 | 0.00974 | 10.4 |
+| kepler | HNN (RK4) | – | – | 0.00196 | 1.03 | 0.0198 | 9.44 |
+| kepler | HNN (leapfrog) | – | – | 0.00105 | 1.04 | 0.0116 | 13.6 |
 | kepler | true field, RK4 at dt | – | – | 3.91e-06 | 11.1 | 1.57e-06 | 18.1 |
 
 ![Pendulum phase portraits](../../figures/dynamics/pendulum_phase.png)
@@ -217,10 +217,10 @@ Out of distribution:
 
 | arm | onestep | valid time [Lyapunov] | blowup_frac |
 |---|---|---|---|
-| direct  u' = NN(u) | 0.00298 | 0.987 | 0 |
-| residual  u + dt NN(u) | 0.000637 | 2.56 | 0 |
-| neural ODE (RK4) | 0.00058 | 2.59 | 0 |
-| known physics + closure | 0.00118 | 1.99 | 0 |
+| direct  u' = NN(u) | 0.00263 | 1.06 | 0 |
+| residual  u + dt NN(u) | 0.000745 | 2.45 | 0 |
+| neural ODE (RK4) | 0.00065 | 2.56 | 0 |
+| known physics + closure | 0.00115 | 1.77 | 0 |
 | true field, RK4 at dt | 4.53e-07 | 11.4 | 0 |
 | known physics only | 0.181 | 0.0453 | 1 |
 
@@ -232,14 +232,14 @@ Same architecture, learning rate and number of gradient steps; the unrolled loss
 
 | system | arm | valid/train, one-step loss | valid/train, unrolled loss | err @ end, one-step | err @ end, unrolled | train s, one-step | train s, unrolled |
 |---|---|---|---|---|---|---|---|
-| burgers | local conv (kernel 5) | 2.5 | 2.5 | 0.0563 | 0.0386 | 4.78 | 36.2 |
-| burgers | dense MLP | 0.025 | 0.025 | 0.858 | 0.648 | 2.42 | 10.5 |
-| lorenz | direct  u' = NN(u) | 0.218 | 0.236 | 1.27 | 1.41 | 1.54 | 5.79 |
-| lorenz | neural ODE (RK4) | 0.573 | 0.574 | 1.15 | 1.32 | 5.31 | 24.1 |
-| lorenz | residual  u + dt NN(u) | 0.565 | 0.641 | 1.48 | 1.47 | 1.5 | 6.32 |
-| pendulum | direct  u' = NN(u) | 0.343 | 0.28 | 1.15 | 1.49 | 2.18 | 8.03 |
-| pendulum | neural ODE (RK4) | 2.26 | 2.25 | 0.462 | 0.432 | 4.49 | 24.3 |
-| pendulum | residual  u + dt NN(u) | 2.41 | 2.56 | 0.461 | 0.2 | 2.08 | 7.75 |
+| burgers | local conv (kernel 5) | 2.5 | 2.5 | 0.0492 | 0.0385 | 2.93 | 23.5 |
+| burgers | dense MLP | 0.025 | 0.025 | 0.821 | 0.648 | 3.36 | 14.7 |
+| lorenz | direct  u' = NN(u) | 0.235 | 0.258 | 1.42 | 1.38 | 1.35 | 8.34 |
+| lorenz | neural ODE (RK4) | 0.566 | 0.544 | 1.17 | 0.962 | 3.43 | 12.1 |
+| lorenz | residual  u + dt NN(u) | 0.54 | 0.568 | 1.4 | 1.22 | 1.38 | 8.58 |
+| pendulum | direct  u' = NN(u) | 0.333 | 0.287 | 1.27 | 1.16 | 1.35 | 4.37 |
+| pendulum | neural ODE (RK4) | 1.95 | 2.5 | 0.477 | 0.359 | 3.18 | 12.6 |
+| pendulum | residual  u + dt NN(u) | 2.64 | 2.17 | 0.308 | 0.41 | 1.31 | 4.02 |
 
 ## Data efficiency
 
@@ -249,15 +249,15 @@ The number of gradient steps is the same at every data size.
 
 | system | arm | metric | 2 traj | 8 traj | 32 traj |
 |---|---|---|---|---|---|
-| burgers | known physics + closure | err_end | 0.0531 | 0.0265 | 0.0253 |
-| burgers | local conv (kernel 5) | err_end | 0.161 | 0.0606 | 0.0563 |
-| burgers | dense MLP | err_end | 1.83 | 1.47 | 0.858 |
-| pendulum | known physics + closure | valid_over_train | 0.74 | 4.1 | 5 |
-| pendulum | direct  u' = NN(u) | valid_over_train | 0.04 | 0.34 | 0.343 |
-| pendulum | HNN (RK4) | valid_over_train | 0.147 | 2.06 | 5 |
+| burgers | known physics + closure | err_end | 0.0531 | 0.0264 | 0.0256 |
+| burgers | local conv (kernel 5) | err_end | 0.15 | 0.151 | 0.0492 |
+| burgers | dense MLP | err_end | 1.91 | 1.47 | 0.821 |
+| pendulum | known physics + closure | valid_over_train | 0.78 | 4.1 | 5 |
+| pendulum | direct  u' = NN(u) | valid_over_train | 0.0425 | 0.297 | 0.333 |
+| pendulum | HNN (RK4) | valid_over_train | 0.13 | 3.02 | 5 |
 | pendulum | HNN (leapfrog) | valid_over_train | 5 | 5 | 5 |
-| pendulum | neural ODE (RK4) | valid_over_train | 0.66 | 3.17 | 2.26 |
-| pendulum | residual  u + dt NN(u) | valid_over_train | 0.565 | 1.66 | 2.41 |
+| pendulum | neural ODE (RK4) | valid_over_train | 1.15 | 3.17 | 1.95 |
+| pendulum | residual  u + dt NN(u) | valid_over_train | 0.605 | 1.66 | 2.64 |
 
 ## PDEs: locality and translation equivariance
 
@@ -265,16 +265,16 @@ The number of gradient steps is the same at every data size.
 
 | system | arm | one-step err | err @ train horizon | err @ end | valid horizon / train length | blow-up frac | frac err > 1 @ end | mass drift | energy ratio @ end | train s | params |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| heat | local conv (kernel 5) | 0.000138 | 0.00576 | 9.83 | 2.25 | 0 | 1 | 0.0486 | 651 | 4.52 | 1281 |
-| heat | dense MLP | 0.0016 | 0.0406 | 0.0636 | 5 | 0 | 0 | 0.00399 | 0.837 | 2.37 | 98880 |
-| heat | correct PDE, coarse FD | 0.000108 | 0.00198 | 0.000413 | 5 | 0 | 0 | 4e-17 | 1 | 0 | 0 |
-| advection | local conv (kernel 5) | 0.000576 | 0.0261 | 2.65 | 2.04 | 0 | 1 | 1.85 | 2.39 | 4.27 | 1281 |
-| advection | dense MLP | 0.00639 | 0.125 | 2.05 | 0.775 | 0 | 1 | 0.142 | 3.62 | 2.37 | 98880 |
-| advection | correct PDE, coarse FD | 0.00444 | 0.176 | 0.708 | 0.55 | 0 | 0.125 | 1.51e-16 | 1 | 0 | 0 |
-| burgers | known physics + closure | 0.00117 | 0.0208 | 0.0253 | 2.5 | 0 | 0 | 0.00835 | 0.975 | 5.72 | 1281 |
-| burgers | local conv (kernel 5) | 0.0018 | 0.0366 | 0.0563 | 2.5 | 0 | 0 | 0.00529 | 0.979 | 4.78 | 1281 |
-| burgers | dense MLP | 0.0371 | 0.673 | 0.858 | 0.025 | 0 | 0.375 | 0.0325 | 4.17 | 2.42 | 98880 |
-| burgers | correct PDE, coarse FD | 0.00409 | 0.0181 | 0.00817 | 2.5 | 0 | 0 | 8.33e-17 | 1.01 | 0 | 0 |
+| heat | local conv (kernel 5) | 0.000138 | 0.00542 | 10.2 | 2.15 | 0 | 1 | 0.0977 | 611 | 3.6 | 1281 |
+| heat | dense MLP | 0.00147 | 0.0398 | 0.0628 | 5 | 0 | 0 | 0.00398 | 0.856 | 3.7 | 98880 |
+| heat | correct PDE, coarse FD | 0.000108 | 0.00198 | 0.000413 | 5 | 0 | 0 | 4.87e-17 | 1 | 0 | 0 |
+| advection | local conv (kernel 5) | 0.000648 | 0.03 | 3.51 | 1.93 | 0 | 1 | 3.04 | 1.85 | 3.35 | 1281 |
+| advection | dense MLP | 0.00656 | 0.135 | 2.13 | 0.713 | 0 | 0.938 | 0.174 | 3.63 | 2.78 | 98880 |
+| advection | correct PDE, coarse FD | 0.00444 | 0.176 | 0.708 | 0.55 | 0 | 0.125 | 1.29e-16 | 1 | 0 | 0 |
+| burgers | known physics + closure | 0.00116 | 0.0208 | 0.0256 | 2.5 | 0 | 0 | 0.00754 | 0.984 | 2.78 | 1281 |
+| burgers | local conv (kernel 5) | 0.00191 | 0.0355 | 0.0492 | 2.5 | 0 | 0 | 0.0129 | 0.98 | 2.93 | 1281 |
+| burgers | dense MLP | 0.0368 | 0.719 | 0.821 | 0.025 | 0 | 0.312 | 0.0237 | 4.33 | 3.36 | 98880 |
+| burgers | correct PDE, coarse FD | 0.00409 | 0.0181 | 0.00817 | 2.5 | 0 | 0 | 9.02e-17 | 1.01 | 0 | 0 |
 
 Out of distribution:
 
@@ -282,16 +282,16 @@ Out of distribution:
 
 | system | arm | one-step err | err @ train horizon | err @ end | valid horizon / train length | blow-up frac | frac err > 1 @ end | mass drift | energy ratio @ end | train s | params |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| heat | local conv (kernel 5) | 0.00201 | 0.106 | 9.82 | 0.975 | 0 | 1 | 0.0422 | 1.03e+03 | 4.52 | 1281 |
-| heat | dense MLP | 0.00781 | 0.37 | 0.392 | 0.025 | 0 | 0 | 0.00994 | 2.27 | 2.37 | 98880 |
-| heat | correct PDE, coarse FD | 0.000398 | 0.00218 | 0.000307 | 5 | 0 | 0 | 6.18e-17 | 1 | 0 | 0 |
-| advection | local conv (kernel 5) | 0.0159 | 0.56 | 1.79 | 0.15 | 0 | 1 | 1.1 | 0.758 | 4.27 | 1281 |
-| advection | dense MLP | 0.154 | 1.17 | 2.86 | 0 | 0 | 1 | 0.132 | 7.52 | 2.37 | 98880 |
-| advection | correct PDE, coarse FD | 0.0172 | 0.579 | 0.96 | 0.138 | 0 | 0.5 | 1.65e-16 | 1 | 0 | 0 |
-| burgers | known physics + closure | 0.0124 | 0.0818 | 0.079 | 0.0375 | 0 | 0 | 0.0254 | 1.05 | 5.72 | 1281 |
-| burgers | local conv (kernel 5) | 0.0147 | 0.212 | 0.458 | 0.025 | 0 | 0.375 | 0.0743 | 2.72 | 4.78 | 1281 |
-| burgers | dense MLP | 0.047 | 0.681 | 0.707 | 0 | 0 | 0.125 | 0.0238 | 5.55 | 2.42 | 98880 |
-| burgers | correct PDE, coarse FD | 0.0102 | 0.0179 | 0.00722 | 2.5 | 0 | 0 | 6.94e-17 | 1 | 0 | 0 |
+| heat | local conv (kernel 5) | 0.00205 | 0.204 | 9.94 | 0.825 | 0 | 1 | 0.0959 | 1.03e+03 | 3.6 | 1281 |
+| heat | dense MLP | 0.00782 | 0.371 | 0.397 | 0.025 | 0 | 0 | 0.00942 | 2.35 | 3.7 | 98880 |
+| heat | correct PDE, coarse FD | 0.000398 | 0.00218 | 0.000307 | 5 | 0 | 0 | 7.34e-17 | 1 | 0 | 0 |
+| advection | local conv (kernel 5) | 0.0168 | 0.575 | 2.3 | 0.15 | 0 | 1 | 1.85 | 0.74 | 3.35 | 1281 |
+| advection | dense MLP | 0.154 | 1.18 | 2.63 | 0 | 0 | 1 | 0.232 | 6.63 | 2.78 | 98880 |
+| advection | correct PDE, coarse FD | 0.0172 | 0.579 | 0.96 | 0.138 | 0 | 0.5 | 9.22e-17 | 1 | 0 | 0 |
+| burgers | known physics + closure | 0.0132 | 0.0836 | 0.0706 | 0.025 | 0 | 0 | 0.0214 | 1.06 | 2.78 | 1281 |
+| burgers | local conv (kernel 5) | 0.0137 | 0.103 | 0.406 | 0.025 | 0 | 0.312 | 0.17 | 1.57 | 2.93 | 1281 |
+| burgers | dense MLP | 0.0454 | 0.642 | 0.674 | 0 | 0 | 0.0625 | 0.0289 | 5.26 | 3.36 | 98880 |
+| burgers | correct PDE, coarse FD | 0.0102 | 0.0179 | 0.00722 | 2.5 | 0 | 0 | 1.39e-16 | 1 | 0 | 0 |
 
 ![Burgers rollout, conv vs dense](../../figures/dynamics/burgers_rollout.png)
 
@@ -314,4 +314,4 @@ Out of distribution:
 - J. C. Sprott, Chaos and Time-Series Analysis, Oxford University Press (2003).
 - G. Benettin, L. Galgani, A. Giorgilli, J.-M. Strelcyn, Lyapunov characteristic exponents for smooth dynamical systems, Meccanica 15, 9 (1980).
 
-Study wall time: 11.5 min for 247 runs.
+Study wall time: 9.7 min for 247 runs.

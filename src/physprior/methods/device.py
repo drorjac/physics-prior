@@ -13,6 +13,11 @@ place, so the device is now selectable.
     PHYSPRIOR_DEVICE=cpu       force the CPU (the default remains automatic)
     PHYSPRIOR_DTYPE=float32    trade precision for speed, deliberately
 
+Not every study reads this. `resolve()` is used by the inverse PINN of the
+neglected-terms study (`benchmark/neglected.py`), and `training_device()` by
+the stepper training in `dynamics` and by the CML study. Everything else,
+including the PINN arms of `physprior run`, always runs on the CPU.
+
 Measured on this machine (`tools/device_speed.py`, Apple M2, 10 GPU cores), on the
 2-D residual with second derivatives:
 
@@ -108,6 +113,22 @@ def resolve(requested: str | None = None) -> tuple[torch.device, torch.dtype]:
     else:
         dtype = torch.float64
     return torch.device(name), dtype
+
+
+def training_device(dtype: torch.dtype) -> torch.device:
+    """Where the dynamics and CML networks train: the CPU, unless
+    PHYSPRIOR_DEVICE names a GPU. `dtype` is the one the caller works in, so a
+    float64 study stays on the CPU rather than being demoted to run on MPS."""
+    if not os.environ.get("PHYSPRIOR_DEVICE"):
+        return torch.device("cpu")
+    with warnings.catch_warnings():
+        # resolve() warns about a dtype this function does not take from it
+        warnings.filterwarnings("ignore", message="mps does not support float64")
+        device, _ = resolve()
+    if device.type == "mps" and dtype == torch.float64:
+        warnings.warn("mps has no float64; training on the cpu", stacklevel=2)
+        return torch.device("cpu")
+    return device
 
 
 def describe() -> str:

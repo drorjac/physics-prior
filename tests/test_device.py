@@ -93,3 +93,19 @@ def test_short_path_survives_a_redirected_output_dir(tmp_path, monkeypatch):
     assert not str(short_path(inside)).startswith("/")
     outside = tmp_path / "elsewhere" / "out.csv"
     assert short_path(outside) == str(outside)
+
+
+def test_training_device_is_the_cpu_unless_asked(monkeypatch):
+    monkeypatch.delenv("PHYSPRIOR_DEVICE", raising=False)
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+    assert device.training_device(torch.float64).type == "cpu"
+    monkeypatch.setenv("PHYSPRIOR_DEVICE", "cuda")
+    assert device.training_device(torch.float64).type == "cuda"
+
+
+def test_training_device_never_demotes_float64_to_reach_mps(monkeypatch):
+    monkeypatch.setenv("PHYSPRIOR_DEVICE", "mps")
+    monkeypatch.setattr(torch.backends.mps, "is_available", lambda: True)
+    assert device.training_device(torch.float32).type == "mps"
+    with pytest.warns(UserWarning, match="no float64"):
+        assert device.training_device(torch.float64).type == "cpu"

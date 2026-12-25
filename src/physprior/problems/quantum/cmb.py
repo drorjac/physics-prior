@@ -26,6 +26,8 @@ EXTRAPOLATION   Train on the Rayleigh-Jeans side only (nu < 160 GHz, where
 
 from __future__ import annotations
 
+from typing import Any
+
 import numpy as np
 import torch
 
@@ -173,7 +175,7 @@ def sr_law_check(
     """
     import sympy
 
-    out = {
+    out: dict[str, Any] = {
         "expression": fit.expression,
         "max_rel_dev_in_band": None,
         "max_rel_dev_below": None,
