@@ -217,6 +217,8 @@ REFERENCE = ("oracle", "known_only", "physics")
 
 
 def run_task(task: Task) -> dict:
+    import torch
+
     from . import steppers as ST
     from . import train as TR
 
@@ -224,6 +226,8 @@ def run_task(task: Task) -> dict:
     data = (ode_data if task.kind == "ode" else pde_data)(
         task.system, task.n_traj, task.seed, o
     )
+    # before the model exists: the seed must fix the initial weights as well
+    torch.manual_seed(task.seed)
     model = _build(task, data)
     fit = {"seconds": 0.0, "final_loss": float("nan")}
     if task.arm not in REFERENCE:
