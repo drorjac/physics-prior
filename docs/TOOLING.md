@@ -159,9 +159,16 @@ result, so precision is not a tuning knob.
 
 ```bash
 physprior info                 # what this machine offers, and what was chosen
-PHYSPRIOR_DEVICE=cuda physprior run quantum
-PHYSPRIOR_DEVICE=cpu  PHYSPRIOR_DTYPE=float32 physprior run quantum   # deliberate
+PHYSPRIOR_DEVICE=cuda physprior neglected
+PHYSPRIOR_DEVICE=cpu  PHYSPRIOR_DTYPE=float32 physprior neglected     # deliberate
 ```
+
+Three studies read `PHYSPRIOR_DEVICE`: the inverse PINN of `neglected`, which
+also picks a GPU by itself when the variable is unset; and the stepper
+training of `dynamics` and the CML networks, which use one only when the
+variable is set. `PHYSPRIOR_DTYPE` acts on `neglected` alone. The other
+tracks, including `physprior run quantum`, are small 1-D fits and always run
+on the CPU.
 
 `physprior.methods.device.resolve()` returns `(device, dtype)` as a **pair**,
 because on Apple Silicon they are not independent: **MPS has no float64

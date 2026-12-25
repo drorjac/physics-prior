@@ -35,6 +35,8 @@ import numpy as np
 import torch
 from torch import nn
 
+from physprior.methods.device import training_device
+
 from .data import WET_MMH, Samples
 from .models import DTYPE, GRUBranch, Hybrid, PowerLaw, robust_sd
 
@@ -84,22 +86,26 @@ def link_noise(s: Samples, train: np.ndarray) -> np.ndarray:
 
 
 class _Data:
-    def __init__(self, s: Samples, idx: np.ndarray):
-        self.x = _t(s.x[idx])
-        self.r = _t(s.r[idx])
-        self.link = _t(s.link[idx], torch.long)
+    def __init__(self, s: Samples, idx: np.ndarray, dev: torch.device):
+        self.dev = dev
+        self.x = _t(s.x[idx]).to(dev)
+        self.r = _t(s.r[idx]).to(dev)
+        self.link = _t(s.link[idx], torch.long).to(dev)
+        # the same on the CPU, for the sampling and the metrics
+        self.r_np = _t(s.r[idx]).numpy()
+        self.link_np = _t(s.link[idx], torch.long).numpy()
 
     def __len__(self) -> int:
         return len(self.r)
 
 
 def _batches(d: _Data, rng: np.random.Generator, cfg: TrainConfig):
-    wet = np.flatnonzero(d.r.numpy() > WET_MMH)
-    dry = np.flatnonzero(d.r.numpy() <= WET_MMH)
+    wet = np.flatnonzero(d.r_np > WET_MMH)
+    dry = np.flatnonzero(d.r_np <= WET_MMH)
     if len(wet) > cfg.max_wet:
         wet = rng.choice(wet, cfg.max_wet, replace=False)
     n_dry = min(len(dry), int(cfg.dry_ratio * max(len(wet), 1)))
-    n_wet_all = int((d.r.numpy() > WET_MMH).sum())
+    n_wet_all = int((d.r_np > WET_MMH).sum())
     idx = np.concatenate([wet, rng.choice(dry, n_dry, replace=False)])
     # importance weights: each drawn bin stands for all the bins of its class,
     # so the expected loss is the loss over the natural wet/dry mix
@@ -113,8 +119,8 @@ def _batches(d: _Data, rng: np.random.Generator, cfg: TrainConfig):
     perm = rng.permutation(len(idx))
     idx, w = idx[perm], w[perm]
     for i in range(0, len(idx), cfg.batch):
-        j = _t(idx[i : i + cfg.batch], torch.long)
-        yield d.x[j], d.r[j], d.link[j], _t(w[i : i + cfg.batch])
+        j = _t(idx[i : i + cfg.batch], torch.long).to(d.dev)
+        yield d.x[j], d.r[j], d.link[j], _t(w[i : i + cfg.batch]).to(d.dev)
 
 
 def _predict(model, d: _Data, hybrid: bool, bs: int = 8192):
@@ -126,9 +132,9 @@ def _predict(model, d: _Data, hybrid: bool, bs: int = 8192):
             if hybrid:
                 r, rm, rd, g = model(x, lk)
                 for o, v in zip(outs, (r, rm, rd, g), strict=True):
-                    o.append(v.numpy())
+                    o.append(v.cpu().numpy())
             else:
-                outs[0].append(model(x, lk).numpy())
+                outs[0].append(model(x, lk).cpu().numpy())
     return [np.concatenate(o) if o else None for o in outs]
 
 
@@ -219,7 +225,9 @@ def fit_arms(
     cfg: TrainConfig = TrainConfig(),
     arms: tuple[str, ...] = ARMS,
 ) -> dict:
-    """Train the requested arms; return test metrics and test predictions."""
+    """Train the requested arms; return test metrics and test predictions.
+    Runs on the CPU unless PHYSPRIOR_DEVICE names a GPU."""
+    dev = training_device(DTYPE)
     torch.manual_seed(seed)
     rng = np.random.default_rng(seed)
     torch.set_num_threads(1)
@@ -227,9 +235,9 @@ def fit_arms(
     val_idx = np.flatnonzero(s.split == 1)
     if len(val_idx) > cfg.max_val:
         val_idx = np.sort(np.random.default_rng(0).choice(val_idx, cfg.max_val, False))
-    tr = _Data(s, np.flatnonzero(train))
-    va = _Data(s, val_idx)
-    te = _Data(s, np.flatnonzero(s.split == 2))
+    tr = _Data(s, np.flatnonzero(train), dev)
+    va = _Data(s, val_idx, dev)
+    te = _Data(s, np.flatnonzero(s.split == 2), dev)
 
     L = s.links["length_km"].to_numpy(float)
     k0 = s.links["k_itu"].to_numpy(float)
@@ -245,27 +253,23 @@ def fit_arms(
     )
 
     def pl(trainable: bool) -> PowerLaw:
-        return PowerLaw(k0, a0, L, tau0, s.m, trainable)
+        return PowerLaw(k0, a0, L, tau0, s.m, trainable).to(dev)
 
     out: dict = {"metrics": {}, "pred": {}, "gate": {}, "seconds": {}, "params": {}}
 
     def record(name: str, model: nn.Module, hybrid: bool, t0: float) -> None:
         p = _predict(model, te, hybrid)
         out["pred"][name] = p[0]
-        out["metrics"][name] = metrics(p[0], te.r.numpy(), te.link.numpy())
+        out["metrics"][name] = metrics(p[0], te.r_np, te.link_np)
         if hybrid:
             out["gate"][name] = p[3]
             out["metrics"][name]["gate_mean"] = float(p[3].mean())
-            wet = te.r.numpy() > WET_MMH
+            wet = te.r_np > WET_MMH
             out["metrics"][name]["gate_wet"] = (
                 float(p[3][wet].mean()) if wet.any() else np.nan
             )
-            out["metrics"][name]["nrmse_pl_branch"] = metrics(p[1], te.r.numpy())[
-                "nrmse"
-            ]
-            out["metrics"][name]["nrmse_gru_branch"] = metrics(p[2], te.r.numpy())[
-                "nrmse"
-            ]
+            out["metrics"][name]["nrmse_pl_branch"] = metrics(p[1], te.r_np)["nrmse"]
+            out["metrics"][name]["nrmse_gru_branch"] = metrics(p[2], te.r_np)["nrmse"]
         out["seconds"][name] = time.perf_counter() - t0
 
     t0 = time.perf_counter()
@@ -282,20 +286,20 @@ def fit_arms(
         if "pl_cal" in arms:
             record("pl_cal", m_cal, False, t0)
         out["params"]["pl_cal"] = {
-            "k": torch.exp(m_cal.log_k).detach().numpy().tolist(),
-            "alpha": m_cal.alpha.detach().numpy().tolist(),
-            "tau": torch.exp(m_cal.log_tau).detach().numpy().tolist(),
+            "k": torch.exp(m_cal.log_k).detach().cpu().numpy().tolist(),
+            "alpha": m_cal.alpha.detach().cpu().numpy().tolist(),
+            "tau": torch.exp(m_cal.log_tau).detach().cpu().numpy().tolist(),
         }
     if need_gru:
         t0 = time.perf_counter()
-        m_gru = GRUBranch(L)
+        m_gru = GRUBranch(L).to(dev)
         _fit(m_gru, list(m_gru.parameters()), tr, va, cfg.lr, False, cfg, rng)
         if "gru" in arms:
             record("gru", m_gru, False, t0)
 
     if "hybrid_joint" in arms:
         t0 = time.perf_counter()
-        h = Hybrid(pl(True), GRUBranch(L), len(s.links))
+        h = Hybrid(pl(True), GRUBranch(L), len(s.links)).to(dev)
         h.set_feature_scale(tr.x[:20000], tr.link[:20000])
         groups = [
             {"params": list(h.pl.parameters()), "lr": cfg.lr_pl},
@@ -315,7 +319,7 @@ def fit_arms(
             if name not in arms:
                 continue
             t0 = time.perf_counter()
-            h = Hybrid(copy.deepcopy(m_cal), copy.deepcopy(m_gru), len(s.links))
+            h = Hybrid(copy.deepcopy(m_cal), copy.deepcopy(m_gru), len(s.links)).to(dev)
             h.set_feature_scale(tr.x[:20000], tr.link[:20000])
             for p in h.pl.parameters():
                 p.requires_grad_(False)
@@ -382,10 +386,10 @@ def init_link_gates(h: Hybrid, tr: _Data, n_links: int) -> None:
             x, lk = tr.x[i : i + 8192], tr.link[i : i + 8192]
             rm.append(h.pl(x, lk))
             rd.append(h.gru(x, lk))
-        m = torch.cat(rm).numpy()
-        d = torch.cat(rd).numpy()
-    r = tr.r.numpy()
-    links = tr.link.numpy()
+        m = torch.cat(rm).cpu().numpy()
+        d = torch.cat(rd).cpu().numpy()
+    r = tr.r_np
+    links = tr.link_np
     num = np.bincount(links, weights=(m - d) * (r - d), minlength=n_links)
     den = np.bincount(links, weights=(m - d) ** 2, minlength=n_links)
     g = np.where(den > 0, num / np.maximum(den, 1e-12), 0.5)

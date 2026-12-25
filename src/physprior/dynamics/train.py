@@ -14,6 +14,7 @@ from dataclasses import asdict, dataclass
 import numpy as np
 import torch
 
+from physprior.methods.device import training_device
 from physprior.units import require
 
 from .steppers import DTYPE
@@ -49,12 +50,15 @@ def train(
     seed: int,
 ) -> dict:
     """Fit `model` to trajectories (n_traj, T+1, ...). Returns the loss
-    history and the wall time."""
+    history and the wall time. Runs on the CPU unless PHYSPRIOR_DEVICE names a
+    GPU; the model is back on the CPU afterwards."""
+    dev = training_device(DTYPE)
+    model.to(dev)
     torch.manual_seed(seed)
     gen = np.random.default_rng(seed)
     K = opts.horizon if opts.loss == "rollout" else 1
-    W = torch.as_tensor(windows(traj, K + 1), dtype=DTYPE)
-    s = torch.as_tensor(np.asarray(scale, float), dtype=DTYPE)
+    W = torch.as_tensor(windows(traj, K + 1), dtype=DTYPE).to(dev)
+    s = torch.as_tensor(np.asarray(scale, float), dtype=DTYPE).to(dev)
     params = [p for p in model.parameters() if p.requires_grad]
     opt = torch.optim.Adam(params, lr=opts.lr)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, opts.steps)
@@ -63,7 +67,7 @@ def train(
     for it in range(opts.steps):
         b = W[gen.integers(0, len(W), min(opts.batch, len(W)))]
         u = b[:, 0]
-        loss = torch.zeros((), dtype=DTYPE)
+        loss = torch.zeros((), dtype=DTYPE, device=dev)
         for k in range(1, K + 1):
             u = model(u)
             loss = loss + torch.mean(((u - b[:, k]) / s) ** 2)
@@ -78,4 +82,5 @@ def train(
         sched.step()
         if it % 50 == 0 or it == opts.steps - 1:
             hist.append(loss.item())
+    model.to("cpu")
     return {"loss": hist, "seconds": time.time() - t0, "final_loss": hist[-1]}
